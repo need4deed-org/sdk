@@ -93,11 +93,20 @@ interface UserGet {
 
 export type ApiUserGet = VoidableProps<UserGet, "avatarUrl" | "personId">;
 
+export interface ApiUserPostReply {
+  id: number;
+  isActive: boolean;
+}
+
 export interface ApiUserVerifyEmail {
   message: string;
   verified: boolean;
   hasVolunteerProfile?: boolean;
   hasAgentMembership?: boolean;
+  // set when verification linked a pre-existing Person: the registration
+  // password is discarded and the user must set one via the reset-password page
+  setPassword?: boolean;
+  resetToken?: string;
 }
 
 export interface ApiCoordinatorInvitePost {
