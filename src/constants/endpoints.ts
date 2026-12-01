@@ -23,6 +23,12 @@ export const agentVolunteerExportPath = (agentId: number) =>
 export const agentOpportunityExportPath = (agentId: number) =>
   `${Endpoint.AGENT}/${agentId}/opportunity/export`;
 
+export const agentStatisticsPath = (agentId: number) =>
+  `${Endpoint.AGENT}/${agentId}/statistics`;
+
+export const agentStatisticsExportPath = (agentId: number) =>
+  `${agentStatisticsPath(agentId)}/export`;
+
 export const volunteerLinkedAgentPath = (
   volunteerId: number,
   agentId: number,
