@@ -5,12 +5,11 @@ export enum HelpAudience {
   COORDINATOR = "coordinator",
 }
 
+/** Nesting levels a tree may have; top-level nodes are level 1. */
 export const HELP_MAX_DEPTH = 3;
 
 export type ApiHelpBlock =
-  | { text: string }
-  | { steps: string[] }
-  | { list: string[] };
+  { text: string } | { steps: string[] } | { list: string[] };
 
 export interface ApiHelpNodeText {
   title: string;
@@ -60,12 +59,14 @@ export type HelpSaveErrorCode =
   | "blank_page_text"
   | "blank_title"
   | "blank_block"
+  | "missing_blocks"
   | "too_deep";
 
 export interface ApiHelpSaveError {
   message: string;
   code: HelpSaveErrorCode;
   nodeId?: string;
+  blockIndex?: number;
   field?: keyof ApiHelpPageText;
   lang?: Lang;
 }

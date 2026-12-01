@@ -37,9 +37,15 @@ describe("help contract", () => {
   });
 
   it("returns null content until something is saved, never after a save", () => {
-    expectTypeOf<ApiHelpGet["content"]>().toEqualTypeOf<ApiHelpContent | null>();
-    expectTypeOf<ApiHelpPutResponse["content"]>().toEqualTypeOf<ApiHelpContent>();
-    expectTypeOf<ApiHelpPut["version"]>().toEqualTypeOf<ApiHelpGet["version"]>();
+    expectTypeOf<
+      ApiHelpGet["content"]
+    >().toEqualTypeOf<ApiHelpContent | null>();
+    expectTypeOf<
+      ApiHelpPutResponse["content"]
+    >().toEqualTypeOf<ApiHelpContent>();
+    expectTypeOf<ApiHelpPut["version"]>().toEqualTypeOf<
+      ApiHelpGet["version"]
+    >();
   });
 
   it("names every save error", () => {
@@ -51,6 +57,7 @@ describe("help contract", () => {
       | "blank_page_text"
       | "blank_title"
       | "blank_block"
+      | "missing_blocks"
       | "too_deep"
     >();
   });
