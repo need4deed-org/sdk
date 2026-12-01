@@ -19,15 +19,11 @@ describe("POST /opportunity body allows null only where be accepts it", () => {
 
   it("other optional fields can be omitted but not null", () => {
     expectTypeOf<Body["agent_id"]>().toEqualTypeOf<number | undefined>();
-    expectTypeOf<Body["vo_information"]>().toEqualTypeOf<
-      string | undefined
-    >();
+    expectTypeOf<Body["vo_information"]>().toEqualTypeOf<string | undefined>();
     expectTypeOf<Body["onetime_date_time"]>().toEqualTypeOf<
       string | undefined
     >();
-    expectTypeOf<Body["accomp_address"]>().toEqualTypeOf<
-      string | undefined
-    >();
+    expectTypeOf<Body["accomp_address"]>().toEqualTypeOf<string | undefined>();
     expectTypeOf<Body["districtIds"]>().toEqualTypeOf<number[] | undefined>();
     expectTypeOf<Body["address"]>().toEqualTypeOf<
       ApiOpportunityAddress | undefined
