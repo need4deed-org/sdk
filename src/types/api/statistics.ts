@@ -20,6 +20,11 @@ export enum StatisticsMetric {
   // Volunteers in that status at the end of the month.
   ACTIVE_VOLUNTEERS = "active-volunteers",
   AVAILABLE_VOLUNTEERS = "available-volunteers",
+  // NGO-owned volunteers (hidden from need4deed), created in the period, by
+  // current owner. Need4Deed's own NGO is excluded. Counts only.
+  OWNED_VOLUNTEERS = "owned-volunteers",
+  // Matches of NGO-owned volunteers, same rule as `matched-volunteers`.
+  OWNED_VOLUNTEER_MATCHES = "owned-volunteer-matches",
 }
 
 export enum StatisticsGranularity {
@@ -34,6 +39,9 @@ export enum StatisticsGroupBy {
   OPPORTUNITY_TYPE = "opportunity-type",
   VOLUNTEER_TYPE = "volunteer-type",
   LEAD_FROM = "lead-from",
+  // Per NGO: group key is the agent id. Owned metrics group by the owning NGO,
+  // opportunity metrics by the opportunity's NGO.
+  AGENT = "agent",
 }
 
 export const STATISTICS_TOTAL_KEY = "total";
