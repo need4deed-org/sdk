@@ -1,6 +1,7 @@
 export * from "./accompanying";
 export * from "./activity-log";
 export * from "./agent";
+export * from "./agent-statistics";
 export * from "./appreciation";
 export * from "./comment";
 export * from "./common";
