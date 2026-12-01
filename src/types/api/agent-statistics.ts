@@ -17,7 +17,7 @@ export interface ApiAgentStatisticsQuery {
 
 export interface ApiAgentStatisticsCounts {
   newOpportunities: number;
-  // Dated by when the match was confirmed.
+  // Dated by when the match was confirmed (be#1403).
   newMatches: number;
   // From the activity log.
   hoursLogged: number;
@@ -36,11 +36,13 @@ export interface ApiAgentStatisticsCurrent {
   opportunitiesByStatus: Record<OpportunityStatusType, number>;
   // Volunteers with an active match on the NGO's opportunities.
   activeVolunteers: number;
+  // Volunteers the NGO owns.
   ownVolunteers: number;
 }
 
 export interface ApiAgentStatisticsGet {
   agentIds: number[];
+  // The range used, after defaults: `from` inclusive, `to` exclusive.
   from: string;
   to: string;
   months: ApiAgentStatisticsMonth[];
