@@ -140,6 +140,7 @@ export interface OpportunityCreateFormDataProps {
   districtIds?: number[];
   address?: ApiOpportunityAddress;
   languageIds: number[];
+  mainLanguageIds?: number[];
   activityIds: number[];
   skillIds: number[];
   timeslots?: [number, string][];
