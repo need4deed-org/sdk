@@ -2,6 +2,7 @@ import { Lang } from "../core";
 
 export enum EmailTemplateName {
   ACCOMPANY_MATCH = "accompanymatch",
+  AGENT_ACCESS = "agent-access",
   ACCOMPANY_MATCH_VOLUNTEER = "accompanymatchvolunteer",
   ACCOMPANY_NOT_FOUND = "accompanynotfound",
   CGC_APPLICATION = "cgcapplication",

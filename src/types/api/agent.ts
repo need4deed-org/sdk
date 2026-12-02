@@ -240,6 +240,10 @@ export interface ApiAgentMembership {
   status: AgentMembershipStatus;
 }
 
+export interface ApiAgentContactGet extends ApiAgentMembership {
+  linkedExistingUser: boolean;
+}
+
 export interface ApiAgentTagCandidate {
   id: number;
   title: string;
