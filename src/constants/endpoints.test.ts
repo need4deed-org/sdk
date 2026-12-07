@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { HelpAudience } from "../types/api/help";
+import { SitePage } from "../types/api/site-page";
 import {
   agentStatisticsExportPath,
   agentStatisticsPath,
   helpPath,
+  sitePagePath,
   volunteerLinkedAgentPath,
 } from "./endpoints";
 
@@ -24,5 +26,11 @@ describe("agent statistics paths", () => {
   it("builds the statistics and export paths", () => {
     expect(agentStatisticsPath(5)).toBe("/agent/5/statistics");
     expect(agentStatisticsExportPath(5)).toBe("/agent/5/statistics/export");
+  });
+});
+
+describe("sitePagePath", () => {
+  it("builds the site page path", () => {
+    expect(sitePagePath(SitePage.APPRECIATION)).toBe("/site-page/appreciation");
   });
 });

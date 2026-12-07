@@ -17,6 +17,7 @@ export * from "./event";
 export * from "./event-n4d-registration";
 export * from "./group";
 export * from "./help";
+export * from "./site-page";
 export * from "./language";
 export * from "./location";
 export * from "./my-activity";
