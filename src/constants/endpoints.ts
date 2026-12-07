@@ -39,5 +39,4 @@ export const volunteerLinkedAgentPath = (
 export const helpPath = (audience: HelpAudience) =>
   `${Endpoint.HELP}/${audience}`;
 
-export const sitePagePath = (page: SitePage) =>
-  `${Endpoint.SITE_PAGE}/${page}`;
+export const sitePagePath = (page: SitePage) => `${Endpoint.SITE_PAGE}/${page}`;
