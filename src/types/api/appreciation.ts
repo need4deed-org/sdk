@@ -20,4 +20,6 @@ export interface ApiAppreciationGet {
 export interface ApiAppreciationPost
   extends Omit<ApiAppreciationGet, "id" | "userId" | "volunteerId"> {}
 
-export type ApiAppreciationPatch = Partial<ApiAppreciationPost>;
+export type ApiAppreciationPatch = Partial<ApiAppreciationPost> & {
+  volunteerId?: number;
+};

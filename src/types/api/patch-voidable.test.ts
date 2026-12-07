@@ -33,6 +33,11 @@ describe("PATCH types allow null only on nullable columns", () => {
     expectTypeOf<ApiAppreciationPatch["title"]>().toEqualTypeOf<
       VolunteerStateAppreciationType | undefined
     >();
+    expectTypeOf<ApiAppreciationPatch["volunteerId"]>().toEqualTypeOf<
+      number | undefined
+    >();
+    expectTypeOf<ApiAppreciationPatch>().not.toHaveProperty("id");
+    expectTypeOf<ApiAppreciationPatch>().not.toHaveProperty("userId");
   });
 
   it("person and representative", () => {
