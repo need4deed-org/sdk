@@ -1,4 +1,5 @@
 import { HelpAudience } from "../types/api/help";
+import { SitePage } from "../types/api/site-page";
 
 export enum Endpoint {
   OPPORTUNITY = "/opportunity",
@@ -15,6 +16,7 @@ export enum Endpoint {
   ADMIN_EMAIL_TEMPLATE = "/admin/email-template",
   GROUP = "/group",
   HELP = "/help",
+  SITE_PAGE = "/site-page",
 }
 
 export const agentVolunteerExportPath = (agentId: number) =>
@@ -36,3 +38,5 @@ export const volunteerLinkedAgentPath = (
 
 export const helpPath = (audience: HelpAudience) =>
   `${Endpoint.HELP}/${audience}`;
+
+export const sitePagePath = (page: SitePage) => `${Endpoint.SITE_PAGE}/${page}`;
