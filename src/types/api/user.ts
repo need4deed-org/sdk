@@ -73,6 +73,13 @@ export interface ApiOrganizationMembershipSummary {
   role: AgentRoleType;
 }
 
+export interface ApiGroupMembershipSummary {
+  groupId: number;
+  groupTitle: string;
+  isManager: boolean;
+  agentIds: number[];
+}
+
 interface UserGet {
   id: number;
   personId: number;
@@ -87,6 +94,7 @@ interface UserGet {
   agentId?: number;
   agentMemberships?: ApiAgentMembershipSummary[];
   organizationMemberships?: ApiOrganizationMembershipSummary[];
+  groupMemberships?: ApiGroupMembershipSummary[];
   volunteerId?: number;
   deactivatedAt?: Date | null;
 }
