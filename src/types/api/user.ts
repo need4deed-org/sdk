@@ -26,7 +26,9 @@ export interface ApiUserPost {
 }
 
 export type AdminManageableRole =
-  UserRole.COORDINATOR | UserRole.AGENT | UserRole.ADMIN;
+  | UserRole.COORDINATOR
+  | UserRole.AGENT
+  | UserRole.ADMIN;
 
 export type AdminAssignableRole = UserRole.COORDINATOR | UserRole.ADMIN;
 
