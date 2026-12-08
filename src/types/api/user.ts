@@ -101,6 +101,18 @@ interface UserGet {
 
 export type ApiUserGet = VoidableProps<UserGet, "avatarUrl" | "personId">;
 
+/** A user as non-staff see it (GET /user, GET /user/contact): no contact or account details. */
+export type ApiUserPublic = Pick<
+  ApiUserGet,
+  | "id"
+  | "personId"
+  | "role"
+  | "isActive"
+  | "firstName"
+  | "fullName"
+  | "avatarUrl"
+>;
+
 export interface ApiUserPostReply {
   id: number;
   isActive: boolean;
