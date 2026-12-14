@@ -68,3 +68,14 @@ export interface ApiOrganizationMember {
   role: AgentRoleType;
   status: AgentMembershipStatus;
 }
+
+export interface ApiOrganizationMemberListItem {
+  personId: number;
+  firstName: string;
+  lastName: string | null;
+  email: string;
+  role: AgentRoleType;
+  status: AgentMembershipStatus;
+}
+
+export type ApiOrganizationMemberList = ApiOrganizationMemberListItem[];

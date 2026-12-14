@@ -6,6 +6,8 @@ import type {
   ApiAgentGetList,
   ApiAgentOrganization,
   ApiOrganizationMember,
+  ApiOrganizationMemberList,
+  ApiOrganizationMemberListItem,
   ApiOrganizationMemberPost,
   ApiOrganizationMembershipSummary,
   ApiOrganizationPatch,
@@ -67,5 +69,19 @@ describe("Träger members", () => {
     expectTypeOf<
       ApiOrganizationMember["status"]
     >().toEqualTypeOf<AgentMembershipStatus>();
+  });
+
+  it("lists who has Träger access", () => {
+    expectTypeOf<ApiOrganizationMemberListItem>().toEqualTypeOf<{
+      personId: number;
+      firstName: string;
+      lastName: string | null;
+      email: string;
+      role: AgentRoleType;
+      status: AgentMembershipStatus;
+    }>();
+    expectTypeOf<ApiOrganizationMemberList>().toEqualTypeOf<
+      ApiOrganizationMemberListItem[]
+    >();
   });
 });
