@@ -98,3 +98,22 @@ export function berlinToday(): Date {
 export function minAppointmentDay(today: Date = berlinToday()): Date {
   return addWorkingDays(today, MIN_APPOINTMENT_WORKING_DAYS);
 }
+
+export const MIN_APPOINTMENT_HOUR = 9;
+
+const berlinHourFormat = new Intl.DateTimeFormat("en-US", {
+  timeZone: "Europe/Berlin",
+  hour: "numeric",
+  hour12: false,
+});
+
+export function appointmentStartsTooEarly(appointment: Date): boolean {
+  // hour12: false can render midnight as "24"
+  const hour =
+    Number(
+      berlinHourFormat
+        .formatToParts(appointment)
+        .find(({ type }) => type === "hour")?.value,
+    ) % 24;
+  return hour < MIN_APPOINTMENT_HOUR;
+}

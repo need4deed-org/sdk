@@ -1,9 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   addWorkingDays,
+  appointmentStartsTooEarly,
   berlinToday,
   isBerlinPublicHoliday,
   isWorkingDay,
+  MIN_APPOINTMENT_HOUR,
   MIN_APPOINTMENT_WORKING_DAYS,
   minAppointmentDay,
 } from "./working-days";
@@ -166,5 +168,22 @@ describe("minAppointmentDay", () => {
     vi.setSystemTime(new Date("2026-03-31T22:30:00Z"));
     expect(minAppointmentDay()).toEqual(d(2026, 4, 14));
     vi.useRealTimers();
+  });
+});
+
+describe("appointmentStartsTooEarly", () => {
+  it("uses 9:00 Berlin as the earliest start", () => {
+    expect(MIN_APPOINTMENT_HOUR).toBe(9);
+  });
+
+  it.each([
+    ["winter 8:59", "2026-01-15T07:59:00Z", true],
+    ["winter 9:00", "2026-01-15T08:00:00Z", false],
+    ["summer 8:59", "2026-07-15T06:59:00Z", true],
+    ["summer 9:00", "2026-07-15T07:00:00Z", false],
+    ["midnight", "2026-07-14T22:00:00Z", true],
+    ["23:59", "2026-07-15T21:59:00Z", false],
+  ])("%s", (_, iso, expected) => {
+    expect(appointmentStartsTooEarly(new Date(iso))).toBe(expected);
   });
 });
