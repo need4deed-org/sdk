@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
-import { Endpoint, GroupCreateErrorCode } from "../..";
+import { Endpoint } from "../..";
 import type {
   ApiAgentGroupGet,
   ApiGroupCounts,
@@ -10,6 +10,7 @@ import type {
   ApiGroupPatch,
   ApiGroupPost,
   ApiOrganizationGroupGet,
+  GroupCreateErrorCode,
 } from "../..";
 
 describe("group contract", () => {
@@ -106,21 +107,23 @@ describe("group contract", () => {
   });
 
   it("exposes machine-readable error codes for POST /group failures", () => {
-    expect(GroupCreateErrorCode).toEqual({
-      ORGANIZATION_HAS_GROUP: "organization-has-group",
-      ORGANIZATION_AGENT_HAS_GROUP: "organization-agent-has-group",
-      AGENT_HAS_GROUP: "agent-has-group",
-      AGENT_IN_ORGANIZATION_GROUP: "agent-in-organization-group",
-      ORPHANAGE_AGENT: "orphanage-agent",
-    });
+    expectTypeOf<GroupCreateErrorCode>().toEqualTypeOf<
+      | "organization_has_group"
+      | "organization_agent_has_group"
+      | "agent_has_group"
+      | "agent_in_organization_group"
+      | "orphanage_agent"
+    >();
 
     expectTypeOf<ApiGroupCreateError>().toEqualTypeOf<{
       message: string;
       code: GroupCreateErrorCode;
+      organizationId?: number;
+      agentId?: number;
     }>();
     expectTypeOf<{
       message: string;
-      code: "unknown-code";
+      code: "unknown_code";
     }>().not.toExtend<ApiGroupCreateError>();
   });
 });

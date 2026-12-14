@@ -53,15 +53,16 @@ export interface ApiGroupDeleteResponse {
   erasedPersons: number;
 };
 
-export enum GroupCreateErrorCode {
-  ORGANIZATION_HAS_GROUP = "organization-has-group",
-  ORGANIZATION_AGENT_HAS_GROUP = "organization-agent-has-group",
-  AGENT_HAS_GROUP = "agent-has-group",
-  AGENT_IN_ORGANIZATION_GROUP = "agent-in-organization-group",
-  ORPHANAGE_AGENT = "orphanage-agent",
-}
+export type GroupCreateErrorCode =
+  | "organization_has_group"
+  | "organization_agent_has_group"
+  | "agent_has_group"
+  | "agent_in_organization_group"
+  | "orphanage_agent";
 
 export interface ApiGroupCreateError {
   message: string;
   code: GroupCreateErrorCode;
+  organizationId?: number;
+  agentId?: number;
 }
