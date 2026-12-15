@@ -320,5 +320,4 @@ export type ApiOpportunityDeleteOutcome = "deleted" | "closed";
 
 export interface ApiOpportunityDeleteResult {
   outcome: ApiOpportunityDeleteOutcome;
-  message: string;
 }
