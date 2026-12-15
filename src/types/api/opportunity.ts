@@ -315,3 +315,9 @@ export interface ApiOpportunityOtherGetList {
   district: OptionById | null;
   createdAt: Date;
 }
+
+export type ApiOpportunityDeleteOutcome = "deleted" | "closed";
+
+export interface ApiOpportunityDeleteResult {
+  outcome: ApiOpportunityDeleteOutcome;
+}
