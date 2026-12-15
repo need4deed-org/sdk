@@ -315,3 +315,12 @@ export interface ApiOpportunityOtherGetList {
   district: OptionById | null;
   createdAt: Date;
 }
+
+// DELETE /opportunity/:id: "closed" when the opportunity was kept as past
+// because volunteers were matched on it (an NGO removing its own opportunity).
+export type ApiOpportunityDeleteOutcome = "deleted" | "closed";
+
+export interface ApiOpportunityDeleteResult {
+  outcome: ApiOpportunityDeleteOutcome;
+  message: string;
+}
