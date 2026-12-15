@@ -52,3 +52,17 @@ export interface ApiGroupDeleteResponse {
   counts: ApiGroupCounts;
   erasedPersons: number;
 };
+
+export type GroupCreateErrorCode =
+  | "organization_has_group"
+  | "organization_agent_has_group"
+  | "agent_has_group"
+  | "agent_in_organization_group"
+  | "orphanage_agent";
+
+export interface ApiGroupCreateError {
+  message: string;
+  code: GroupCreateErrorCode;
+  organizationId?: number;
+  agentId?: number;
+}
