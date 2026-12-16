@@ -11,7 +11,9 @@ import type {
   ApiOrganizationMemberPost,
   ApiOrganizationMembershipSummary,
   ApiOrganizationPatch,
+  ApiReadableAgent,
   ApiUserGet,
+  ApiUserPublic,
 } from "../..";
 
 describe("organization patch contract", () => {
@@ -83,5 +85,16 @@ describe("Träger members", () => {
     expectTypeOf<ApiOrganizationMemberList>().toEqualTypeOf<
       ApiOrganizationMemberListItem[]
     >();
+  });
+
+  it("exposes the caller's readable agents on /user/me without leaking them publicly", () => {
+    expectTypeOf<ApiReadableAgent>().toEqualTypeOf<{
+      id: number;
+      title: string;
+    }>();
+    expectTypeOf<ApiUserGet["readableAgents"]>().toEqualTypeOf<
+      ApiReadableAgent[] | undefined
+    >();
+    expectTypeOf<ApiUserPublic>().not.toHaveProperty("readableAgents");
   });
 });

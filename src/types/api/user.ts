@@ -80,6 +80,11 @@ export interface ApiGroupMembershipSummary {
   agentIds: number[];
 }
 
+export interface ApiReadableAgent {
+  id: number;
+  title: string;
+}
+
 interface UserGet {
   id: number;
   personId: number;
@@ -95,6 +100,7 @@ interface UserGet {
   agentMemberships?: ApiAgentMembershipSummary[];
   organizationMemberships?: ApiOrganizationMembershipSummary[];
   groupMemberships?: ApiGroupMembershipSummary[];
+  readableAgents?: ApiReadableAgent[];
   volunteerId?: number;
   deactivatedAt?: Date | null;
 }
