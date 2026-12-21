@@ -80,6 +80,7 @@ export enum EntityTableName {
 
 export enum QueryParamsKeys {
   ACCOMPANYING = "accompanying",
+  ACTIVITY = "activity",
   AGENT = "agent",
   AVAILABILITY = "availability",
   COMMUTE_OPPORTUNITY_ID = "commute-opportunity-id",
@@ -97,4 +98,6 @@ export enum QueryParamsKeys {
   OWNER_AGENT = "ownerAgent",
   PAGE = "page",
   SEARCH = "search",
+  SKILL = "skill",
+  TYPE = "type",
 }
