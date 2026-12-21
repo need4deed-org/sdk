@@ -20,15 +20,15 @@ describe("volunteer audit log contract", () => {
     expectTypeOf<Match<"removed">>().toEqualTypeOf<
       Base & { kind: "removed"; from: OpportunityVolunteerStatusType }
     >();
-    expectTypeOf<Match<"statusChanged">>().toEqualTypeOf<
+    expectTypeOf<Match<"status-changed">>().toEqualTypeOf<
       Base & {
-        kind: "statusChanged";
+        kind: "status-changed";
         from?: OpportunityVolunteerStatusType;
         to: OpportunityVolunteerStatusType;
       }
     >();
     expectTypeOf<ApiVolunteerAuditLogMatch["kind"]>().toEqualTypeOf<
-      "linked" | "removed" | "statusChanged"
+      "linked" | "removed" | "status-changed"
     >();
     expectTypeOf<ApiVolunteerAuditLogGet["match"]>().toEqualTypeOf<
       ApiVolunteerAuditLogMatch | undefined
@@ -42,7 +42,7 @@ describe("volunteer audit log contract", () => {
           return match.imported;
         case "removed":
           return match.from;
-        case "statusChanged":
+        case "status-changed":
           return match.to;
       }
     };

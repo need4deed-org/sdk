@@ -19,7 +19,7 @@ export type ApiVolunteerAuditLogMatch = ApiVolunteerAuditLogMatchBase &
     | { kind: "linked"; to?: OpportunityVolunteerStatusType; imported: boolean }
     | { kind: "removed"; from: OpportunityVolunteerStatusType }
     | {
-        kind: "statusChanged";
+        kind: "status-changed";
         from?: OpportunityVolunteerStatusType;
         to: OpportunityVolunteerStatusType;
       }
