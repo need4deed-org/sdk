@@ -1,4 +1,4 @@
-
+import { OpportunityVolunteerStatusType } from "./opportunity";
 
 export enum VolunteerAuditLogType {
   CONTACT_DETAILS_CHANGED = "contact_details_changed",
@@ -9,6 +9,14 @@ export enum VolunteerAuditLogType {
   AGENT_UNLINKED = "agent_unlinked",
 }
 
+export interface ApiVolunteerAuditLogMatch {
+  opportunityId: number;
+  opportunityTitle?: string;
+  from?: OpportunityVolunteerStatusType;
+  to?: OpportunityVolunteerStatusType;
+  imported: boolean;
+}
+
 export interface ApiVolunteerAuditLogGet {
   id: number;
   volunteerId: number;
@@ -16,4 +24,5 @@ export interface ApiVolunteerAuditLogGet {
   detail: string;
   actorUserId: number | null;
   occurredAt: Date;
+  match?: ApiVolunteerAuditLogMatch;
 }
