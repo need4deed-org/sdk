@@ -1,3 +1,5 @@
+import { Lang } from "../core";
+
 export enum SearchScope {
   VOLUNTEER = "volunteer",
   OPPORTUNITY = "opportunity",
@@ -21,6 +23,7 @@ export interface ApiSearchSuggestQuery {
   scope: SearchScope;
   q: string;
   limit?: number;
+  language?: Lang;
 }
 
 export interface ApiSearchSuggestion {

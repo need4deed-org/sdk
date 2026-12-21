@@ -1,6 +1,8 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
 import {
   Endpoint,
+  Lang,
+  QueryParamsKeys,
   SearchScope,
   SearchSuggestionCategory,
   type ApiSearchSuggestion,
@@ -13,6 +15,7 @@ describe("search suggest contract", () => {
       scope: SearchScope;
       q: string;
       limit?: number;
+      language?: Lang;
     }>();
     expectTypeOf<ApiSearchSuggestion>().toEqualTypeOf<{
       category: SearchSuggestionCategory;
@@ -22,5 +25,11 @@ describe("search suggest contract", () => {
       filterValue?: string;
     }>();
     expect(Endpoint.SEARCH_SUGGEST).toBe("/search/suggest");
+  });
+
+  it("has filter keys for skill, activity and type suggestions", () => {
+    expect(QueryParamsKeys.SKILL).toBe("skill");
+    expect(QueryParamsKeys.ACTIVITY).toBe("activity");
+    expect(QueryParamsKeys.TYPE).toBe("type");
   });
 });
