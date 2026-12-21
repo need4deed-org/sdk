@@ -8,7 +8,7 @@ export enum OpportunityAuditLogType {
   MATCH_CHANGED = "match-changed",
 }
 
-export type ApiOpportunityAuditLogMatch = { volunteerId: number } & (
+export type ApiOpportunityAuditLogMatch = { volunteerId?: number } & (
   | { kind: "linked"; to?: OpportunityVolunteerStatusType }
   | { kind: "removed"; from: OpportunityVolunteerStatusType }
   | {

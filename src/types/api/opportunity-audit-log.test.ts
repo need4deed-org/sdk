@@ -5,7 +5,7 @@ import {
   type ApiOpportunityAuditLogMatch,
 } from "../..";
 
-type Volunteer = { volunteerId: number };
+type Volunteer = { volunteerId?: number };
 type Match<K> = Extract<ApiOpportunityAuditLogMatch, { kind: K }>;
 
 describe("opportunity audit log contract", () => {
