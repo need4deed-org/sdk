@@ -1,6 +1,7 @@
 import { describe, expectTypeOf, it } from "vitest";
 import {
   OpportunityVolunteerStatusType,
+  type ApiMyActivityItem,
   type ApiVolunteerAuditLogGet,
   type ApiVolunteerAuditLogMatch,
 } from "../..";
@@ -31,6 +32,9 @@ describe("volunteer audit log contract", () => {
       "linked" | "removed" | "status-changed"
     >();
     expectTypeOf<ApiVolunteerAuditLogGet["match"]>().toEqualTypeOf<
+      ApiVolunteerAuditLogMatch | undefined
+    >();
+    expectTypeOf<ApiMyActivityItem["match"]>().toEqualTypeOf<
       ApiVolunteerAuditLogMatch | undefined
     >();
   });

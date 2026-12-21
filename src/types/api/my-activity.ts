@@ -1,5 +1,8 @@
 import { EntityTableName } from "../core";
-import { VolunteerAuditLogType } from "./volunteer-audit-log";
+import {
+  ApiVolunteerAuditLogMatch,
+  VolunteerAuditLogType,
+} from "./volunteer-audit-log";
 
 export enum MyActivityKind {
   COMMENT = "comment",
@@ -20,6 +23,7 @@ export interface ApiMyActivityItem {
   entityTitle: string;
   text: string;
   changeType?: VolunteerAuditLogType;
+  match?: ApiVolunteerAuditLogMatch;
 }
 
 export interface ApiMyActivityQuery {
