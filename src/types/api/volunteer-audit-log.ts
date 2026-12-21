@@ -10,7 +10,7 @@ export enum VolunteerAuditLogType {
 }
 
 interface ApiVolunteerAuditLogMatchBase {
-  opportunityId: number;
+  opportunityId?: number;
   opportunityTitle?: string;
 }
 
