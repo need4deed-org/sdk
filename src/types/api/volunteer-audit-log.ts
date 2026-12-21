@@ -9,13 +9,21 @@ export enum VolunteerAuditLogType {
   AGENT_UNLINKED = "agent_unlinked",
 }
 
-export interface ApiVolunteerAuditLogMatch {
+interface ApiVolunteerAuditLogMatchBase {
   opportunityId: number;
   opportunityTitle?: string;
-  from?: OpportunityVolunteerStatusType;
-  to?: OpportunityVolunteerStatusType;
-  imported: boolean;
 }
+
+export type ApiVolunteerAuditLogMatch = ApiVolunteerAuditLogMatchBase &
+  (
+    | { kind: "linked"; to?: OpportunityVolunteerStatusType; imported: boolean }
+    | { kind: "removed"; from: OpportunityVolunteerStatusType }
+    | {
+        kind: "statusChanged";
+        from?: OpportunityVolunteerStatusType;
+        to: OpportunityVolunteerStatusType;
+      }
+  );
 
 export interface ApiVolunteerAuditLogGet {
   id: number;
