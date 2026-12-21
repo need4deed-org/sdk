@@ -4,6 +4,7 @@ import { SitePage } from "../types/api/site-page";
 import {
   agentStatisticsExportPath,
   agentStatisticsPath,
+  Endpoint,
   helpPath,
   sitePagePath,
   volunteerLinkedAgentPath,
@@ -32,5 +33,11 @@ describe("agent statistics paths", () => {
 describe("sitePagePath", () => {
   it("builds the site page path", () => {
     expect(sitePagePath(SitePage.APPRECIATION)).toBe("/site-page/appreciation");
+  });
+});
+
+describe("Endpoint", () => {
+  it("has the volunteer setup link", () => {
+    expect(Endpoint.VOLUNTEER_REGISTER_LINK).toBe("/volunteer/register/link");
   });
 });

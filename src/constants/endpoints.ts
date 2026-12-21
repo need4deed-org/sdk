@@ -11,6 +11,7 @@ export enum Endpoint {
   AGENT = "/agent",
   AGENT_TAG_CANDIDATES = "/agent/tag-candidates",
   REGISTER = "/register",
+  VOLUNTEER_REGISTER_LINK = "/volunteer/register/link",
   STATISTICS = "/statistics",
   SEARCH_SUGGEST = "/search/suggest",
   ADMIN_EMAIL_TEMPLATE = "/admin/email-template",
