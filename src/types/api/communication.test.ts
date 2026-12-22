@@ -1,7 +1,7 @@
-import { describe, expect, expectTypeOf, it } from "vitest";
-import { CommunicationType } from "../..";
+import { describe, expectTypeOf, it } from "vitest";
 import type {
   ApiCommunicationEmailGet,
+  ApiCommunicationEmailSummary,
   ApiCommunicationGet,
   ApiCommunicationPatch,
   ApiCommunicationPost,
@@ -40,9 +40,14 @@ describe("planned communication contract", () => {
 });
 
 describe("tracker email contract", () => {
-  it("has row types for sent and received emails", () => {
-    expect(CommunicationType.EMAIL_SENT).toBe("email-sent");
-    expect(CommunicationType.EMAIL_RECEIVED).toBe("email-received");
+  it("shows an email's subject and direction on its tracker row", () => {
+    expectTypeOf<ApiCommunicationGet["email"]>().toEqualTypeOf<
+      ApiCommunicationEmailSummary | undefined
+    >();
+    expectTypeOf<ApiCommunicationEmailSummary>().toEqualTypeOf<{
+      subject: string;
+      direction: EmailDirection;
+    }>();
   });
 
   it("sends a subject and text, optionally about an opportunity", () => {
