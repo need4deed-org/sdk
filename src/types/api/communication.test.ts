@@ -1,10 +1,16 @@
 import { describe, expectTypeOf, it } from "vitest";
 import type {
+  ApiCommunicationEmailGet,
+  ApiCommunicationEmailSummary,
   ApiCommunicationGet,
   ApiCommunicationPatch,
   ApiCommunicationPost,
   ApiVolunteerCommunicationPatch,
   ApiVolunteerCommunicationPost,
+  ApiVolunteerEmailError,
+  ApiVolunteerEmailPost,
+  EmailDirection,
+  VolunteerEmailErrorCode,
 } from "../..";
 
 describe("planned communication contract", () => {
@@ -30,5 +36,43 @@ describe("planned communication contract", () => {
     expectTypeOf<ApiCommunicationGet["remindOn"]>().toEqualTypeOf<
       string | null
     >();
+  });
+});
+
+describe("tracker email contract", () => {
+  it("shows an email's subject and direction on its tracker row", () => {
+    expectTypeOf<ApiCommunicationGet["email"]>().toEqualTypeOf<
+      ApiCommunicationEmailSummary | undefined
+    >();
+    expectTypeOf<ApiCommunicationEmailSummary>().toEqualTypeOf<{
+      subject: string;
+      direction: EmailDirection;
+    }>();
+  });
+
+  it("sends a subject and text, optionally about an opportunity", () => {
+    expectTypeOf<ApiVolunteerEmailPost>().toEqualTypeOf<{
+      subject: string;
+      text: string;
+      opportunityId?: number;
+    }>();
+  });
+
+  it("names the send errors", () => {
+    expectTypeOf<VolunteerEmailErrorCode>().toEqualTypeOf<
+      "not_configured" | "blank_subject" | "blank_text" | "no_email_address"
+    >();
+    expectTypeOf<
+      ApiVolunteerEmailError["code"]
+    >().toEqualTypeOf<VolunteerEmailErrorCode>();
+  });
+
+  it("returns one email's text with its direction", () => {
+    expectTypeOf<
+      ApiCommunicationEmailGet["direction"]
+    >().toEqualTypeOf<EmailDirection>();
+    expectTypeOf<EmailDirection>().toEqualTypeOf<"sent" | "received">();
+    expectTypeOf<ApiCommunicationEmailGet["to"]>().toEqualTypeOf<string[]>();
+    expectTypeOf<ApiCommunicationEmailGet["cc"]>().toEqualTypeOf<string[]>();
   });
 });

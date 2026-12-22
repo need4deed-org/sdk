@@ -4,9 +4,11 @@ import { SitePage } from "../types/api/site-page";
 import {
   agentStatisticsExportPath,
   agentStatisticsPath,
+  communicationEmailPath,
   Endpoint,
   helpPath,
   sitePagePath,
+  volunteerEmailPath,
   volunteerLinkedAgentPath,
 } from "./endpoints";
 
@@ -39,5 +41,12 @@ describe("sitePagePath", () => {
 describe("Endpoint", () => {
   it("has the volunteer setup link", () => {
     expect(Endpoint.VOLUNTEER_REGISTER_LINK).toBe("/volunteer/register/link");
+  });
+});
+
+describe("tracker email paths", () => {
+  it("builds the send and read paths", () => {
+    expect(volunteerEmailPath(4)).toBe("/volunteer/4/email");
+    expect(communicationEmailPath(9)).toBe("/communication/9/email");
   });
 });

@@ -55,7 +55,42 @@ export interface ApiCommunicationGet extends Omit<
   opportunityId?: number;
   userId: number;
   remindOn: BerlinDate | null;
+  email?: ApiCommunicationEmailSummary;
 }
 
 export interface ApiVolunteerCommunicationPost extends ApiCommunicationPost {}
 export type ApiVolunteerCommunicationPatch = ApiCommunicationPatch;
+
+export interface ApiVolunteerEmailPost {
+  subject: string;
+  text: string;
+  opportunityId?: number;
+}
+
+export type VolunteerEmailErrorCode =
+  | "not_configured"
+  | "blank_subject"
+  | "blank_text"
+  | "no_email_address";
+
+export interface ApiVolunteerEmailError {
+  message: string;
+  code: VolunteerEmailErrorCode;
+}
+
+export type EmailDirection = "sent" | "received";
+
+export interface ApiCommunicationEmailSummary {
+  subject: string;
+  direction: EmailDirection;
+}
+
+export interface ApiCommunicationEmailGet extends ApiCommunicationEmailSummary {
+  communicationId: number;
+  text: string;
+  from: string;
+  to: string[];
+  cc: string[];
+  date: Date;
+  mailbox: string;
+}
