@@ -7,6 +7,7 @@ export enum EmailTemplateName {
   ACCOMPANY_NOT_FOUND = "accompanynotfound",
   CGC_APPLICATION = "cgcapplication",
   CHECKUP = "checkup",
+  COMMUNICATION_REMINDER = "communication-reminder",
   CONFIRMATION = "confirmation",
   CONFIRMATION_ACCOMPANYING = "confirmationaccompanying",
   INTRODUCTION = "introduction",
