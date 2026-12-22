@@ -73,5 +73,6 @@ describe("tracker email contract", () => {
     >().toEqualTypeOf<EmailDirection>();
     expectTypeOf<EmailDirection>().toEqualTypeOf<"sent" | "received">();
     expectTypeOf<ApiCommunicationEmailGet["to"]>().toEqualTypeOf<string[]>();
+    expectTypeOf<ApiCommunicationEmailGet["cc"]>().toEqualTypeOf<string[]>();
   });
 });

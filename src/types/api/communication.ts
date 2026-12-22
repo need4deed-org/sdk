@@ -90,6 +90,7 @@ export interface ApiCommunicationEmailGet extends ApiCommunicationEmailSummary {
   text: string;
   from: string;
   to: string[];
+  cc: string[];
   date: Date;
   mailbox: string;
 }
