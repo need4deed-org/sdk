@@ -31,6 +31,8 @@ export enum CommunicationType {
   ACCOMPANYING_NOT_FOUND = "accompanying-not-found",
   OPPORTUNITY_UPDATED = "opportunity-updated",
   CGC_APPLICATION_EMAIL = "cgc-application-email",
+  EMAIL_SENT = "email-sent",
+  EMAIL_RECEIVED = "email-received",
 }
 
 export interface ApiCommunicationPost {
@@ -59,3 +61,33 @@ export interface ApiCommunicationGet extends Omit<
 
 export interface ApiVolunteerCommunicationPost extends ApiCommunicationPost {}
 export type ApiVolunteerCommunicationPatch = ApiCommunicationPatch;
+
+export interface ApiVolunteerEmailPost {
+  subject: string;
+  text: string;
+  opportunityId?: number;
+}
+
+export type VolunteerEmailErrorCode =
+  | "not_configured"
+  | "blank_subject"
+  | "blank_text"
+  | "no_email_address";
+
+export interface ApiVolunteerEmailError {
+  message: string;
+  code: VolunteerEmailErrorCode;
+}
+
+export type EmailDirection = "sent" | "received";
+
+export interface ApiCommunicationEmailGet {
+  communicationId: number;
+  direction: EmailDirection;
+  subject: string;
+  text: string;
+  from: string;
+  to: string[];
+  date: Date;
+  mailbox: string;
+}
