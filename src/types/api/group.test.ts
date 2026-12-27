@@ -3,12 +3,14 @@ import { Endpoint } from "../..";
 import type {
   ApiAgentGroupGet,
   ApiGroupCounts,
+  ApiGroupCreateError,
   ApiGroupDeleteResponse,
   ApiGroupGet,
   ApiGroupGetList,
   ApiGroupPatch,
   ApiGroupPost,
   ApiOrganizationGroupGet,
+  GroupCreateErrorCode,
 } from "../..";
 
 describe("group contract", () => {
@@ -102,5 +104,26 @@ describe("group contract", () => {
       counts: ApiGroupCounts;
       erasedPersons: number;
     }>();
+  });
+
+  it("exposes machine-readable error codes for POST /group failures", () => {
+    expectTypeOf<GroupCreateErrorCode>().toEqualTypeOf<
+      | "organization_has_group"
+      | "organization_agent_has_group"
+      | "agent_has_group"
+      | "agent_in_organization_group"
+      | "orphanage_agent"
+    >();
+
+    expectTypeOf<ApiGroupCreateError>().toEqualTypeOf<{
+      message: string;
+      code: GroupCreateErrorCode;
+      organizationId?: number;
+      agentId?: number;
+    }>();
+    expectTypeOf<{
+      message: string;
+      code: "unknown_code";
+    }>().not.toExtend<ApiGroupCreateError>();
   });
 });
