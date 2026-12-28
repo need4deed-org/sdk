@@ -76,3 +76,11 @@ describe("tracker email contract", () => {
     expectTypeOf<ApiCommunicationEmailGet["cc"]>().toEqualTypeOf<string[]>();
   });
 });
+
+describe("email note contract", () => {
+  it("returns the coordinator's email note on its tracker row", () => {
+    expectTypeOf<ApiCommunicationGet["note"]>().toEqualTypeOf<
+      string | undefined
+    >();
+  });
+});
