@@ -56,6 +56,7 @@ export interface ApiCommunicationGet extends Omit<
   userId: number;
   remindOn: BerlinDate | null;
   email?: ApiCommunicationEmailSummary;
+  note?: string;
 }
 
 export interface ApiVolunteerCommunicationPost extends ApiCommunicationPost {}
