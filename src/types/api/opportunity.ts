@@ -3,7 +3,7 @@ import { ApiOpportunityAccompanyingDetails } from "./accompanying";
 import { AgentType } from "./agent";
 import { ApiComment } from "./comment";
 import { ApiCommuteRange } from "./commute";
-import { OptionById, OptionId } from "./common";
+import { BerlinDate, OptionById, OptionId } from "./common";
 import { ApiLanguage } from "./language";
 import { OptionItem } from "./option";
 import { PreferredCommunicationType } from "./person";
@@ -257,6 +257,9 @@ export interface OpportunityVolunteer {
   opportunityId: number;
   volunteerId: number;
   updatedAt: Date;
+  matchedAt: Date | null;
+  startedOn: BerlinDate | null;
+  endedOn: BerlinDate | null;
 }
 
 export interface ApiOpportunityVolunteerGet extends OpportunityVolunteer {

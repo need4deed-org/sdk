@@ -19,6 +19,7 @@ export enum Endpoint {
   HELP = "/help",
   SITE_PAGE = "/site-page",
   COMMUNICATION = "/communication",
+  OPPORTUNITY_VOLUNTEER = "/opportunity-volunteer",
 }
 
 export const agentVolunteerExportPath = (agentId: number) =>
@@ -48,3 +49,6 @@ export const volunteerEmailPath = (volunteerId: number) =>
 
 export const communicationEmailPath = (communicationId: number) =>
   `${Endpoint.COMMUNICATION}/${communicationId}/email`;
+
+export const matchSchedulePath = (matchId: number) =>
+  `${Endpoint.OPPORTUNITY_VOLUNTEER}/${matchId}/schedule`;
