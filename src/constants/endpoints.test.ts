@@ -7,6 +7,7 @@ import {
   communicationEmailPath,
   Endpoint,
   helpPath,
+  matchSchedulePath,
   sitePagePath,
   volunteerEmailPath,
   volunteerLinkedAgentPath,
@@ -48,5 +49,11 @@ describe("tracker email paths", () => {
   it("builds the send and read paths", () => {
     expect(volunteerEmailPath(4)).toBe("/volunteer/4/email");
     expect(communicationEmailPath(9)).toBe("/communication/9/email");
+  });
+});
+
+describe("matchSchedulePath", () => {
+  it("builds a match's schedule path", () => {
+    expect(matchSchedulePath(12)).toBe("/opportunity-volunteer/12/schedule");
   });
 });

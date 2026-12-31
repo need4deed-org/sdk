@@ -19,6 +19,7 @@ export * from "./group";
 export * from "./help";
 export * from "./language";
 export * from "./location";
+export * from "./match-schedule";
 export * from "./my-activity";
 export * from "./opportunity";
 export * from "./opportunity-feedback";

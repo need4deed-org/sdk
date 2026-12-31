@@ -31,6 +31,9 @@ export enum CommunicationType {
   ACCOMPANYING_NOT_FOUND = "accompanying-not-found",
   OPPORTUNITY_UPDATED = "opportunity-updated",
   CGC_APPLICATION_EMAIL = "cgc-application-email",
+  CHECK_IN_1M = "check-in-1m",
+  CHECK_IN_3M = "check-in-3m",
+  CHECK_IN_6M = "check-in-6m",
 }
 
 export interface ApiCommunicationPost {
