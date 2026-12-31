@@ -24,9 +24,9 @@ export interface ApiActivityLogPost {
   hours: number;
 }
 
-export type ApiActivityLogEditPatch = Partial<ApiActivityLogPost> & {
-  skipped?: never;
-};
+export type ApiActivityLogEditPatch = (
+  { date: Date; hours?: number } | { date?: Date; hours: number }
+) & { skipped?: never };
 
 export interface ApiActivityLogSkipPatch {
   skipped: boolean;

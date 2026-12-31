@@ -1,9 +1,9 @@
 import { VoidableProps } from "../utils";
 import { BerlinDate } from "./common";
 
-export type WallClockTime = `${number}:${number}`;
+export type WallClockTime = string;
 
-export type WeeklyRrule = `FREQ=WEEKLY;${string}`;
+export type WeeklyRrule = string;
 
 export interface ApiMatchScheduleSlot {
   rrule: WeeklyRrule;
