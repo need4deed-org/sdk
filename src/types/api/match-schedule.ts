@@ -1,12 +1,12 @@
 import { VoidableProps } from "../utils";
 import { BerlinDate } from "./common";
 
-/** Berlin wall-clock time, "HH:MM". */
-export type WallClockTime = string;
+export type WallClockTime = `${number}:${number}`;
+
+export type WeeklyRrule = `FREQ=WEEKLY;${string}`;
 
 export interface ApiMatchScheduleSlot {
-  /** Weekly RFC 5545 rule, e.g. "FREQ=WEEKLY;BYDAY=TH" or "FREQ=WEEKLY;INTERVAL=2;BYDAY=TH". */
-  rrule: string;
+  rrule: WeeklyRrule;
   start: WallClockTime;
   end: WallClockTime;
 }

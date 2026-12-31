@@ -34,9 +34,9 @@ describe("match schedule contract", () => {
       ApiMatchScheduleSlot[]
     >();
     expectTypeOf<ApiMatchScheduleSlot>().toEqualTypeOf<{
-      rrule: string;
-      start: string;
-      end: string;
+      rrule: `FREQ=WEEKLY;${string}`;
+      start: `${number}:${number}`;
+      end: `${number}:${number}`;
     }>();
   });
 
@@ -70,10 +70,13 @@ describe("counted hours on the activity log", () => {
     expect(Object.values(ActivityLogSource)).toEqual(["schedule", "manual"]);
   });
 
-  it("lets a patch skip or unskip an entry", () => {
-    expectTypeOf<ApiActivityLogPatch["skipped"]>().toEqualTypeOf<
-      boolean | undefined
-    >();
+  it("lets a patch either edit an entry or skip it, not both", () => {
+    expectTypeOf<{ skipped: true }>().toExtend<ApiActivityLogPatch>();
+    expectTypeOf<{ hours: 3 }>().toExtend<ApiActivityLogPatch>();
+    expectTypeOf<{
+      skipped: true;
+      hours: 3;
+    }>().not.toExtend<ApiActivityLogPatch>();
   });
 });
 
